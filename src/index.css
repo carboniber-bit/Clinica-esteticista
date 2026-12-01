@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Cores tiradas da própria clínica: parede branca, letreiro dourado e a vinho do uniforme */
+@theme {
+  --color-parede: #fbfaf9;
+  --color-marmore: #f2f1f4;
+  --color-tinta: #2a2224;
+  --color-ouro: #7d5f22;
+  --color-ouro-claro: #d9bc7a;
+  --color-vinho: #4a1f28;
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
+  --font-sans: "Jost Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-parede font-sans text-tinta antialiased; }
+section[id] { scroll-margin-top: 5rem; }
+:focus-visible { outline: 3px solid #b48a35; outline-offset: 3px; }
+
+/* Reflexo que passa pelo dourado, como no letreiro da recepção */
+.letreiro {
+  background: linear-gradient(105deg, #7d5f22 30%, #e8cf8f 48%, #7d5f22 66%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: reflexo 7s ease-in-out infinite;
+}
+
+@keyframes reflexo { 0%, 35% { background-position: 100% 0; } 85%, 100% { background-position: 0% 0; } }
+@keyframes subir { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+@keyframes abrir { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes correr { to { transform: translateX(-50%); } }
+.entra { animation: subir 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.abre { animation: abrir 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both; }
+.correr { animation: correr 32s linear infinite; }
+
+/* Comparador antes e depois: o controle nativo cobre a foto toda (toque, mouse e teclado) */
+.comparador input { appearance: none; background: transparent; touch-action: pan-y; }
+.comparador input::-webkit-slider-thumb { appearance: none; width: 48px; height: 100vh; }
+.comparador input::-moz-range-thumb { width: 48px; height: 100%; border: 0; opacity: 0; }
+.comparador:has(input:focus-visible) { outline: 3px solid #b48a35; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .entra, .abre, .correr, .letreiro { animation: none; }
+}
