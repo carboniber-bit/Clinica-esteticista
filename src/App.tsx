@@ -22,7 +22,7 @@ const nav = [
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 const titulo = "font-display text-4xl font-medium leading-[1.1] sm:text-6xl";
 const botao = "inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 font-medium transition-colors";
-const botaoEscuro = `${botao} bg-tinta text-white hover:bg-vinho`;
+const botaoEscuro = `${botao} bg-tinta text-white hover:bg-ouro`;
 
 const Reveal = ({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) => (
   <AnimatedContent distance={60} duration={0.9} ease="power3.out" threshold={0.1} delay={delay} className={className}>
@@ -67,9 +67,9 @@ function Header() {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 ${aberto ? "bg-parede" : "bg-parede/85 backdrop-blur-md"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b border-ouro-claro/40 ${aberto ? "bg-white" : "bg-white/80 backdrop-blur-xl"}`}>
       <div className={`${container} flex h-20 items-center justify-between`}>
-        <a href="#inicio" aria-label="Julia Marquezine Estética, início" className="font-display text-4xl leading-none">
+        <a href="#inicio" aria-label="Julia Marquezine Estética, início" className="font-display text-4xl leading-none text-ouro">
           JM
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
@@ -79,7 +79,7 @@ function Header() {
                 <a
                   href={n.href}
                   aria-current={i === secao ? "location" : undefined}
-                  className="block px-1 py-2 text-sm uppercase transition-colors hover:bg-black hover:text-white aria-[current]:bg-black aria-[current]:text-white"
+                  className="block px-1 py-2 text-sm uppercase transition-colors hover:bg-black hover:text-ouro-claro aria-[current]:bg-black aria-[current]:text-ouro-claro"
                 >
                   [{n.label}]
                 </a>
@@ -127,7 +127,7 @@ const Estrela = ({ className }: { className?: string }) => (
 function Hero() {
   const estreito = useMedia("(max-width: 639px)");
   return (
-    <section id="inicio" className="relative isolate overflow-hidden pt-20">
+    <section id="inicio" className="brilho relative isolate overflow-hidden pt-20">
       <div className="relative mx-auto max-w-[1440px] lg:h-[max(41rem,min(calc(100svh-5rem),58vw,52rem))]">
         <h1 className="entra relative px-2 pt-2 lg:px-[3%]">
           <span className="sr-only">Julia Marquezine Estética, em Bussocaba, Osasco</span>
@@ -138,8 +138,8 @@ function Hero() {
               align="center"
               autoplay={false}
               tone="light"
-              color="#292728"
-              highlight="#8a7440"
+              color="#0a0a0a"
+              highlight="#d8b865"
               fontSize={estreito ? 170 : 290}
               fontWeight={400}
               fontFamily="Anton"
@@ -155,8 +155,8 @@ function Hero() {
           <img
             src="/img/julia-recorte.webp"
             alt="Julia Marquezine de jaleco branco"
-            width={866}
-            height={744}
+            width={578}
+            height={496}
             fetchPriority="high"
             className="entra recorte h-auto w-full lg:h-full lg:w-auto lg:max-w-none"
             style={{ animationDelay: ".2s" }}
@@ -166,7 +166,7 @@ function Hero() {
         <div className="relative grid gap-8 px-5 pb-10 pt-12 sm:px-8 md:grid-cols-2 lg:static lg:block lg:p-0">
           <div className="entra relative lg:absolute lg:left-[7%] lg:top-[53%] lg:w-[30%]" style={{ animationDelay: ".4s" }}>
             <Petalas className="gira absolute -top-8 right-4 size-16 text-[#b8912f] lg:-top-20 lg:right-[16%] lg:size-20" />
-            <ul className="bg-[#eeedec] px-5 py-6 font-cartaz text-2xl uppercase leading-[1.55] xl:text-3xl">
+            <ul className="vidro px-5 py-6 font-cartaz text-2xl uppercase leading-[1.55] xl:text-3xl">
               {["Limpeza de pele", "Peeling químico", "Botox", "PEIM"].map((t) => (
                 <li key={t}>[ {t} ]</li>
               ))}
@@ -176,9 +176,9 @@ function Hero() {
           <div className="entra lg:absolute lg:z-20 lg:right-[3.5%] lg:top-[47%] lg:w-[24%]" style={{ animationDelay: ".55s" }}>
             <p className="max-w-md font-mono text-sm leading-7 xl:text-base xl:leading-7">
               Aqui, cada cuidado começa com uma conversa. Conte o que incomoda e o que você espera, e conheça os procedimentos para{" "}
-              <mark className="whitespace-nowrap bg-black px-1 text-white">o rosto e a pele</mark>.
+              <mark className="whitespace-nowrap bg-black px-1 text-ouro-claro">o rosto e a pele</mark>.
             </p>
-            <Fora href={D.whatsapp()} className={`${botao} mt-6 bg-black font-mono text-sm text-white hover:bg-vinho`}>Agendar pelo WhatsApp</Fora>
+            <Fora href={D.whatsapp()} className={`${botao} mt-6 bg-black font-mono text-sm text-white hover:bg-ouro`}>Agendar pelo WhatsApp</Fora>
           </div>
 
           <a href="#resultados" className="group py-1 uppercase lg:absolute lg:bottom-7 lg:left-[3.5%]">
@@ -203,14 +203,14 @@ function Hero() {
 function Faixa() {
   const itens = [...D.SERVICOS.map((s) => s.nome), "Cílios", "Sobrancelhas"];
   return (
-    <div aria-hidden="true" className="overflow-hidden bg-vinho py-5 text-ouro-claro">
+    <div aria-hidden="true" className="relative z-20 overflow-hidden border-y border-ouro-claro bg-white py-5 text-tinta">
       <div className="correr flex w-max">
         {[0, 1].map((g) => (
           <ul key={g} className="flex">
             {[...itens, ...itens].map((t, i) => (
               <li key={i} className="flex items-center gap-10 whitespace-nowrap pr-10 font-display text-2xl">
                 {t}
-                <span className="size-1.5 rotate-45 bg-current" />
+                <span className="size-2 rotate-45 bg-[#b8912f]" />
               </li>
             ))}
           </ul>
@@ -223,18 +223,19 @@ function Faixa() {
 function Servicos() {
   const [ativo, setAtivo] = useState(0);
   return (
-    <section id="servicos" className={`${container} py-24 lg:py-32`}>
+    <section id="servicos" className="brilho">
+      <div className={`${container} py-24 lg:py-32`}>
       <Reveal>
         <h2 className={`${titulo} max-w-3xl`}>Procedimentos com a Dra.&nbsp;Julia</h2>
         <p className="mt-5 max-w-xl text-lg text-tinta/75">Toque em um procedimento para tirar dúvidas e agendar pelo WhatsApp.</p>
       </Reveal>
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.25fr_1fr]">
-        <ul className="border-t border-tinta">
+        <ul className="vidro self-start px-4 lg:px-2">
           {D.SERVICOS.map((s, i) => (
-            <li key={s.nome} className="border-b border-tinta/20" onMouseEnter={() => setAtivo(i)} onFocus={() => setAtivo(i)}>
+            <li key={s.nome} className="border-b border-ouro-claro/50 last:border-b-0" onMouseEnter={() => setAtivo(i)} onFocus={() => setAtivo(i)}>
               <Fora
                 href={D.whatsapp(`Olá, Julia! Vim pelo site e quero saber sobre ${s.msg}.`)}
-                className="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-6 transition-colors hover:bg-white lg:grid-cols-[1fr_auto] lg:px-4"
+                className="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-6 transition-colors hover:bg-white/70 lg:grid-cols-[1fr_auto] lg:px-4"
               >
                 <img src={`/img/${s.foto}.webp`} alt="" loading="lazy" className={`size-[4.5rem] bg-marmore lg:hidden ${s.ajuste ? "bg-[#f7f5f6] object-contain" : "object-cover"}`} />
                 <span>
@@ -247,7 +248,7 @@ function Servicos() {
           ))}
         </ul>
         <div className="hidden lg:block">
-          <div className="sticky top-28 aspect-[4/5] overflow-hidden bg-marmore">
+          <div className="vidro sticky top-28 aspect-[4/5] overflow-hidden">
             {D.SERVICOS.map((s, i) => (
               <img
                 key={s.nome}
@@ -269,23 +270,24 @@ function Servicos() {
           </Fora>
         </p>
       </Reveal>
+      </div>
     </section>
   );
 }
 
 function Resultados() {
   return (
-    <section id="resultados" className="bg-marmore py-24 lg:py-32">
+    <section id="resultados" className="brilho bg-black py-24 text-white lg:py-32">
       <div className={container}>
         <Reveal>
           <h2 className={titulo}>Antes e depois</h2>
-          <p className="mt-5 max-w-xl text-lg text-tinta/75">Arraste a linha sobre a foto para comparar os registros de lábios feitos na clínica.</p>
+          <p className="mt-5 max-w-xl text-lg text-white/75">Arraste a linha sobre a foto para comparar os registros de lábios feitos na clínica.</p>
         </Reveal>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           <Comparador id="labios1" legenda="Lábios, registro 1" />
           <Comparador id="labios2" legenda="Lábios, registro 2" />
         </div>
-        <p className="mt-8 max-w-2xl text-sm text-tinta/70">
+        <p className="mt-8 max-w-2xl text-sm text-white/65">
           Fotos recortadas para facilitar a comparação. Ângulo e luz podem variar. Os resultados mudam de pessoa para pessoa e dependem de avaliação profissional.
         </p>
       </div>
@@ -335,9 +337,9 @@ const camadas: ZoomLayer[] = [
   foto("julia", "Julia Marquezine diante do letreiro da clínica", "50% 55%"),
   foto("produtos", "Produtos usados no atendimento"),
   foto("consulta", "Atendimento na clínica", "50% 40%"),
-  bloco("Bussocaba, Osasco", "bg-vinho text-white"),
+  bloco("Bussocaba, Osasco", "bg-black text-ouro-claro"),
   foto("limpeza", "", "50% 45%"),
-  bloco("Cílios e sobrancelhas", "bg-marmore text-tinta"),
+  bloco("Cílios e sobrancelhas", "vidro text-tinta"),
   bloco("Nota 5,0 no Google", "bg-ouro-claro text-tinta"),
 ];
 
@@ -352,7 +354,7 @@ function Zoom() {
     <div ref={ref} className="relative h-[210vh] md:h-[260vh]">
       <div className="sticky top-0 h-screen overflow-hidden">
         <ZoomLayers images={camadas} progress={progresso} />
-        <motion.p style={{ opacity: legenda }} className="absolute bottom-6 left-5 z-10 max-w-[75%] bg-tinta px-4 py-3 text-sm text-white sm:left-8">
+        <motion.p style={{ opacity: legenda }} className="absolute bottom-6 left-5 z-10 max-w-[75%] border border-ouro-claro/60 bg-black/65 backdrop-blur-md px-4 py-3 text-sm text-white sm:left-8">
           {D.ENDERECO}
         </motion.p>
       </div>
@@ -363,7 +365,7 @@ function Zoom() {
 function Espaco() {
   const reduzir = useReducedMotion();
   return (
-    <section aria-labelledby="titulo-espaco" className="border-t border-tinta/10 pt-24">
+    <section aria-labelledby="titulo-espaco" className="border-t border-ouro-claro/50 pt-24">
       <div className={container}>
         <Reveal>
           <h2 id="titulo-espaco" className={titulo}>Por dentro da clínica</h2>
@@ -403,7 +405,7 @@ function Avaliacoes() {
         {D.AVALIACOES.map((a, i) => (
           <li key={a.nome}>
             <Reveal delay={i * 0.1}>
-              <figure className="border-t border-tinta pt-6">
+              <figure className="vidro h-full p-7">
                 <blockquote className="font-display text-2xl italic leading-relaxed">“{a.texto}”</blockquote>
                 <figcaption className="mt-5 text-ouro font-medium">{a.nome}</figcaption>
               </figure>
@@ -418,10 +420,10 @@ function Avaliacoes() {
 function Contato() {
   const reduzir = useReducedMotion();
   return (
-    <section id="contato" className="relative isolate overflow-hidden bg-[#160d0f] py-24 text-white lg:py-32">
+    <section id="contato" className="relative isolate overflow-hidden bg-black py-24 text-white lg:py-32">
       {!reduzir && (
         <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-50">
-          <FluxLines colors={["#4a1f28", "#a8843f", "#e8cf8f"]} glow={1.3} rimWidth={0.2} lineWidth={1} flowDirection="down" mouseInteraction clickSwirl speed={0.25} turbulence={0.6} shimmer={1} />
+          <FluxLines colors={["#5c4612", "#b8912f", "#f0dca0"]} glow={1.3} rimWidth={0.2} lineWidth={1} flowDirection="down" mouseInteraction clickSwirl speed={0.25} turbulence={0.6} shimmer={1} />
         </div>
       )}
       <div className={`${container} grid gap-14 lg:grid-cols-2`}>
@@ -433,10 +435,10 @@ function Contato() {
             <Fora href={D.whatsapp()} className={`${botao} bg-ouro-claro text-tinta hover:bg-white`}>
               <MessageCircle className="size-4" aria-hidden="true" /> Chamar no WhatsApp
             </Fora>
-            <a href={D.TEL_LINK} className={`${botao} border border-white/50 bg-black/30 hover:bg-white hover:text-tinta`}>Ligar para {D.TELEFONE}</a>
+            <a href={D.TEL_LINK} className={`${botao} vidro-escuro hover:bg-white hover:text-tinta`}>Ligar para {D.TELEFONE}</a>
           </div>
         </Reveal>
-        <Reveal delay={0.12}>
+        <Reveal delay={0.12} className="vidro-escuro self-start p-4">
           <iframe title="Mapa da clínica" src={D.MAPA_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-96 w-full border-0 bg-marmore grayscale" />
           <p className="mt-5 max-w-md">{D.ENDERECO}</p>
           <Fora href={D.MAPA_ROTA} className="mt-2 inline-flex items-center gap-1 py-2 font-medium underline underline-offset-4">
@@ -471,7 +473,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chamar no WhatsApp"
-        className="fixed bottom-4 right-4 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-black shadow-lg transition-transform hover:scale-105"
+        className="fixed bottom-4 right-4 z-40 grid size-14 place-items-center rounded-full border border-ouro-claro bg-black/70 text-ouro-claro shadow-lg backdrop-blur-md transition-transform hover:scale-105"
       >
         <MessageCircle aria-hidden="true" />
       </a>

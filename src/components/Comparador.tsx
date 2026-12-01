@@ -3,10 +3,10 @@ import { useState } from "react";
 /* Arraste para comparar. As duas fotos foram só recortadas para alinhar a boca. */
 export function Comparador({ id, legenda }: { id: string; legenda: string }) {
   const [pos, setPos] = useState(50);
-  const etiqueta = "pointer-events-none absolute bottom-3 bg-tinta/80 px-3 py-1 text-sm text-white";
+  const etiqueta = "pointer-events-none absolute bottom-3 border border-ouro-claro/50 bg-black/55 px-3 py-1 text-sm text-white backdrop-blur-md";
   return (
     <figure>
-      <div className="comparador relative aspect-[8/5] select-none overflow-hidden bg-marmore">
+      <div className="comparador relative aspect-[8/5] select-none overflow-hidden border border-ouro-claro/50 bg-black">
         <img src={`/img/${id}-depois.webp`} alt={`Depois: ${legenda}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <img
           src={`/img/${id}-antes.webp`}
@@ -18,7 +18,7 @@ export function Comparador({ id, legenda }: { id: string; legenda: string }) {
         <span className={`${etiqueta} left-3`}>Antes</span>
         <span className={`${etiqueta} right-3`}>Depois</span>
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white" style={{ left: `${pos}%` }}>
-          <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-lg text-ouro shadow-lg">
+          <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-ouro-claro bg-white/80 text-lg text-ouro shadow-lg backdrop-blur-md">
             ‹ ›
           </span>
         </div>
@@ -33,7 +33,7 @@ export function Comparador({ id, legenda }: { id: string; legenda: string }) {
           className="absolute inset-0 h-full w-full cursor-ew-resize"
         />
       </div>
-      <figcaption className="mt-3 text-tinta/70">{legenda}</figcaption>
+      <figcaption className="mt-3 text-white/70">{legenda}</figcaption>
     </figure>
   );
 }
