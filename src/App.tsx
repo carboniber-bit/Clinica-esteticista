@@ -236,7 +236,7 @@ function Servicos() {
                 href={D.whatsapp(`Olá, Julia! Vim pelo site e quero saber sobre ${s.msg}.`)}
                 className="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-6 transition-colors hover:bg-white lg:grid-cols-[1fr_auto] lg:px-4"
               >
-                <img src={`/img/${s.foto}.webp`} alt="" loading="lazy" className={`size-[4.5rem] bg-marmore lg:hidden ${s.ajuste ? "object-contain" : "object-cover"}`} />
+                <img src={`/img/${s.foto}.webp`} alt="" loading="lazy" className={`size-[4.5rem] bg-marmore lg:hidden ${s.ajuste ? "bg-[#f7f5f6] object-contain" : "object-cover"}`} />
                 <span>
                   <h3 className="font-display text-2xl sm:text-4xl">{s.nome}</h3>
                   <span className="mt-2 block max-w-md leading-relaxed text-tinta/70">{s.texto}</span>
@@ -255,7 +255,7 @@ function Servicos() {
                 alt={i === ativo ? s.alt : ""}
                 aria-hidden={i !== ativo}
                 loading="lazy"
-                className={`absolute inset-0 h-full w-full transition-all duration-700 ${s.ajuste ? "object-contain p-8" : "object-cover"} ${i === ativo ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}
+                className={`absolute inset-0 h-full w-full transition-all duration-700 ${s.ajuste ? "bg-[#f7f5f6] object-contain p-4" : "object-cover"} ${i === ativo ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}
               />
             ))}
           </div>
@@ -286,7 +286,7 @@ function Resultados() {
           <Comparador id="labios2" legenda="Lábios, registro 2" />
         </div>
         <p className="mt-8 max-w-2xl text-sm text-tinta/70">
-          Fotos recortadas para facilitar a comparação, sem retoque. Ângulo e luz podem variar. Os resultados mudam de pessoa para pessoa e dependem de avaliação profissional.
+          Fotos recortadas para facilitar a comparação. Ângulo e luz podem variar. Os resultados mudam de pessoa para pessoa e dependem de avaliação profissional.
         </p>
       </div>
     </section>
@@ -297,7 +297,7 @@ function Sobre() {
   return (
     <section id="sobre" className={`${container} grid items-center gap-12 py-24 lg:grid-cols-2 lg:gap-20 lg:py-32`}>
       <Reveal>
-        <img src="/img/consulta.webp" alt="Julia conversando com uma cliente na sala de atendimento" width={475} height={600} loading="lazy" className="mx-auto w-full max-w-[30rem]" />
+        <img src="/img/consulta.webp" alt="Julia conversando com uma cliente na sala de atendimento" width={896} height={1111} loading="lazy" className="mx-auto w-full max-w-[30rem]" />
       </Reveal>
       <Reveal delay={0.12}>
         <h2 className={titulo}>Primeiro, a conversa</h2>
