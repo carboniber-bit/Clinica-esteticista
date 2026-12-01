@@ -7,6 +7,18 @@
   --color-tinta: #0a0a0a;
   --color-ouro: #86671d;
   --color-ouro-claro: #d8b865;
+  /* nomes de cor no padrão shadcn, usados por src/components/ui */
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-card: #ffffff;
+  --color-muted: #f4f4f4;
+  --color-muted-foreground: #555150;
+  --color-border: #e6d8b0;
+  --color-accent: #f8f3e4;
+  --color-primary: #0a0a0a;
+  --color-primary-foreground: #ffffff;
+  --color-ring: #b48a35;
+  --color-chart-2: #b8912f;
   --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
   --font-sans: "Jost Variable", system-ui, sans-serif;
   --font-cartaz: "Anton", Impact, sans-serif;

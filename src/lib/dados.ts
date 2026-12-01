@@ -20,12 +20,12 @@ export const AVALIACOES = [
   { nome: "Cleber Marquezine", texto: "Ótimo atendimento, e serviços oferecidos de qualidade." },
 ];
 
-export type Servico = { nome: string; texto: string; msg: string; foto: string; alt: string; ajuste?: "contain" };
+export type Servico = { nome: string; texto: string; msg: string; foto: string; alt: string; ajuste?: "contain"; posicao?: string };
 
 export const SERVICOS: Servico[] = [
-  { nome: "Limpeza de pele", texto: "Cuidado com a pele do rosto, com atenção ao que ela precisa no dia.", msg: "limpeza de pele", foto: "limpeza", alt: "Pele do nariz em detalhe, em registro de limpeza de pele" },
+  { nome: "Limpeza de pele", texto: "Cuidado com a pele do rosto, com atenção ao que ela precisa no dia.", msg: "limpeza de pele", foto: "limpeza-caixa", alt: "Pele do nariz em detalhe, em registro de limpeza de pele" },
   { nome: "Peeling químico", texto: "Indicado somente depois de avaliar a sua pele e tirar as suas dúvidas.", msg: "peeling químico", foto: "produtos", alt: "Frascos de produtos, gazes e hastes sobre a bancada" },
   { nome: "Botox", texto: "Aplicação de toxina botulínica, com avaliação antes do procedimento.", msg: "toxina botulínica (Botox)", foto: "botox", alt: "Botox (toxina botulínica)", ajuste: "contain" },
   { nome: "Lábios", texto: "Procedimento labial planejado em conversa com você. Veja os registros de antes e depois.", msg: "procedimento nos lábios", foto: "labios", alt: "Lábios após o procedimento" },
-  { nome: "PEIM", texto: "Procedimento estético injetável para microvasos.", msg: "PEIM (microvasos)", foto: "julia", alt: "Julia Marquezine na recepção da clínica" },
+  { nome: "PEIM", texto: "Procedimento estético injetável para microvasos.", msg: "PEIM (microvasos)", foto: "peim", alt: "Julia Marquezine na clínica" },
 ];

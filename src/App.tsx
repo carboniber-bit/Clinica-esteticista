@@ -6,6 +6,7 @@ import FluxLinesJs from "@/components/motion/FluxLines";
 import { LiquidText } from "@/components/motion/liquid-text";
 import { ZoomLayers, type ZoomLayer } from "@/components/motion/zoom-parallax";
 import { Comparador } from "@/components/Comparador";
+import { FerrisWheelGallery, type FerrisWheelItem } from "@/components/ui/ferris-wheel-gallery";
 import * as D from "@/lib/dados";
 
 const AnimatedContent = AnimatedContentJs as ComponentType<Record<string, unknown>>;
@@ -220,56 +221,32 @@ function Faixa() {
   );
 }
 
+const RODA: FerrisWheelItem[] = D.SERVICOS.map((s) => ({
+  id: s.nome,
+  title: s.nome,
+  description: s.texto,
+  src: `/img/${s.foto}.webp`,
+  alt: s.alt,
+  fit: s.ajuste,
+  position: s.posicao,
+  href: D.whatsapp(`Olá, Julia! Vim pelo site e quero saber sobre ${s.msg}.`),
+}));
+
 function Servicos() {
-  const [ativo, setAtivo] = useState(0);
   return (
-    <section id="servicos" className="brilho">
+    <section id="servicos" className="brilho overflow-hidden">
       <div className={`${container} py-24 lg:py-32`}>
-      <Reveal>
-        <h2 className={`${titulo} max-w-3xl`}>Procedimentos com a Dra.&nbsp;Julia</h2>
-        <p className="mt-5 max-w-xl text-lg text-tinta/75">Toque em um procedimento para tirar dúvidas e agendar pelo WhatsApp.</p>
-      </Reveal>
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1.25fr_1fr]">
-        <ul className="vidro self-start px-4 lg:px-2">
-          {D.SERVICOS.map((s, i) => (
-            <li key={s.nome} className="border-b border-ouro-claro/50 last:border-b-0" onMouseEnter={() => setAtivo(i)} onFocus={() => setAtivo(i)}>
-              <Fora
-                href={D.whatsapp(`Olá, Julia! Vim pelo site e quero saber sobre ${s.msg}.`)}
-                className="group grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 py-6 transition-colors hover:bg-white/70 lg:grid-cols-[1fr_auto] lg:px-4"
-              >
-                <img src={`/img/${s.foto}.webp`} alt="" loading="lazy" className={`size-[4.5rem] bg-marmore lg:hidden ${s.ajuste ? "bg-[#f7f5f6] object-contain" : "object-cover"}`} />
-                <span>
-                  <h3 className="font-display text-2xl sm:text-4xl">{s.nome}</h3>
-                  <span className="mt-2 block max-w-md leading-relaxed text-tinta/70">{s.texto}</span>
-                </span>
-                <ArrowUpRight className="size-7 text-ouro transition-transform group-hover:rotate-45" aria-hidden="true" />
-              </Fora>
-            </li>
-          ))}
-        </ul>
-        <div className="hidden lg:block">
-          <div className="vidro sticky top-28 aspect-[4/5] overflow-hidden">
-            {D.SERVICOS.map((s, i) => (
-              <img
-                key={s.nome}
-                src={`/img/${s.foto}.webp`}
-                alt={i === ativo ? s.alt : ""}
-                aria-hidden={i !== ativo}
-                loading="lazy"
-                className={`absolute inset-0 h-full w-full transition-all duration-700 ${s.ajuste ? "bg-[#f7f5f6] object-contain p-4" : "object-cover"} ${i === ativo ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-      <Reveal>
-        <p className="mt-10 max-w-2xl text-lg">
+        <Reveal>
+          <h2 className={`${titulo} max-w-3xl`}>Procedimentos com a Dra.&nbsp;Julia</h2>
+          <p className="mt-5 max-w-xl text-lg text-tinta/75">Gire a roda ou toque em uma caixa para conhecer cada procedimento.</p>
+        </Reveal>
+        <FerrisWheelGallery items={RODA} aria-label="Procedimentos" className="mt-12" />
+        <p className="mt-12 max-w-2xl text-lg">
           No espaço você também encontra cuidados com cílios e sobrancelhas.{" "}
           <Fora href={D.whatsapp("Olá! Vim pelo site e quero saber sobre cílios e sobrancelhas.")} className="font-medium text-ouro underline underline-offset-4">
             Perguntar sobre cílios e sobrancelhas
           </Fora>
         </p>
-      </Reveal>
       </div>
     </section>
   );
@@ -457,10 +434,10 @@ export default function App() {
       <main>
         <Hero />
         <Faixa />
+        <Espaco />
         <Servicos />
         <Resultados />
         <Sobre />
-        <Espaco />
         <Avaliacoes />
         <Contato />
       </main>
