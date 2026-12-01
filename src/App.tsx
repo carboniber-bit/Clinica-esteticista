@@ -4,7 +4,6 @@ import { ArrowUpRight, Menu, MessageCircle, Star, X } from "lucide-react";
 import AnimatedContentJs from "@/components/motion/AnimatedContent";
 import FluxLinesJs from "@/components/motion/FluxLines";
 import { LiquidText } from "@/components/motion/liquid-text";
-import { SlideTabs } from "@/components/motion/slide-tabs";
 import { ZoomLayers, type ZoomLayer } from "@/components/motion/zoom-parallax";
 import { Comparador } from "@/components/Comparador";
 import * as D from "@/lib/dados";
@@ -37,6 +36,18 @@ const Fora = ({ href, className, children }: { href: string; className?: string;
   </a>
 );
 
+function useMedia(query: string) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const update = () => setMatch(m.matches);
+    update();
+    m.addEventListener("change", update);
+    return () => m.removeEventListener("change", update);
+  }, [query]);
+  return match;
+}
+
 function Header() {
   const [aberto, setAberto] = useState(false);
   const [secao, setSecao] = useState(-1);
@@ -58,16 +69,24 @@ function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 ${aberto ? "bg-parede" : "bg-parede/85 backdrop-blur-md"}`}>
       <div className={`${container} flex h-20 items-center justify-between`}>
-        <a href="#inicio" className="flex items-center gap-3">
-          <span aria-hidden="true" className="font-display text-3xl leading-none text-ouro">JM</span>
-          <span className="text-xs uppercase leading-5 tracking-[0.3em]">Julia Marquezine</span>
+        <a href="#inicio" aria-label="Julia Marquezine Estética, início" className="font-display text-4xl leading-none">
+          JM
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
-          <SlideTabs tabs={nav} selected={secao} />
+          <ul className="flex gap-4 xl:gap-8">
+            {nav.map((n, i) => (
+              <li key={n.href}>
+                <a
+                  href={n.href}
+                  aria-current={i === secao ? "location" : undefined}
+                  className="block px-1 py-2 text-sm uppercase transition-colors hover:bg-black hover:text-white aria-[current]:bg-black aria-[current]:text-white"
+                >
+                  [{n.label}]
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <div className="hidden lg:block">
-          <Fora href={D.whatsapp()} className={botaoEscuro}>Agendar horário</Fora>
-        </div>
         <button
           type="button"
           className="grid size-11 place-items-center lg:hidden"
@@ -92,35 +111,89 @@ function Header() {
   );
 }
 
+/* Quatro pétalas douradas e a estrela: os pontos de cor sobre a foto em preto e branco */
+const Petalas = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
+    <path fill="currentColor" d="M47 47C19 47 5 33 5 5c28 0 42 14 42 42ZM53 47C53 19 67 5 95 5c0 28-14 42-42 42ZM47 53c0 28-14 42-42 42 0-28 14-42 42-42ZM53 53c28 0 42 14 42 42-28 0-42-14-42-42Z" />
+  </svg>
+);
+
+const Estrela = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
+    <path fill="currentColor" d="m50 0 4 38 21-27-13 31 33-16-29 22 34 2-34 5 29 21-33-14 14 33-22-28-4 33-4-33-22 28 14-33-33 14 29-21-34-5 34-2L5 26l33 16-13-31 21 27Z" />
+  </svg>
+);
+
 function Hero() {
+  const estreito = useMedia("(max-width: 639px)");
   return (
     <section id="inicio" className="relative isolate overflow-hidden pt-20">
-      <div className={`${container} grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-8 pb-14 pt-6 lg:min-h-[max(40rem,calc(100svh-5rem))] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:content-center`}>
-          <h1 className="entra min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
-            <span className="sr-only">Julia Marquezine Estética, em Osasco</span>
-            <div aria-hidden="true" className="-mx-2">
-              <LiquidText text={"Julia\nMarquezine"} align="left" autoplay={false} tone="light" color="#80601f" highlight="#e8cf8f" fontSize={230} fontWeight={500} fontFamily="Bodoni Moda Variable" />
-            </div>
-          </h1>
-          <div className="entra order-last lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start" style={{ animationDelay: ".35s" }}>
-            <p className="mt-4 max-w-md text-2xl font-light leading-snug sm:text-3xl">
-              Estética para o rosto e a pele, com atendimento em Bussocaba, Osasco.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Fora href={D.whatsapp()} className={botaoEscuro}>
-                <MessageCircle className="size-4" aria-hidden="true" /> Agendar pelo WhatsApp
-              </Fora>
-              <a href="#resultados" className={`${botao} border border-tinta/30 hover:border-tinta hover:bg-white`}>Ver resultados</a>
-            </div>
-            <a href="#avaliacoes" className="mt-7 flex items-center gap-2">
-              <Star className="size-5 fill-ouro-claro text-ouro" aria-hidden="true" />
-              {D.NOTA.valor} no Google, com {D.NOTA.total} avaliações
-            </a>
+      <div className="relative mx-auto max-w-[1440px] lg:h-[max(41rem,min(calc(100svh-5rem),58vw,52rem))]">
+        <h1 className="entra relative px-2 pt-2 lg:px-[3%]">
+          <span className="sr-only">Julia Marquezine Estética, em Bussocaba, Osasco</span>
+          <div aria-hidden="true">
+            <LiquidText
+              key={estreito ? "m" : "d"}
+              text={estreito ? "JULIA\nMARQUEZINE" : "JULIA MARQUEZINE"}
+              align="center"
+              autoplay={false}
+              tone="light"
+              color="#292728"
+              highlight="#8a7440"
+              fontSize={estreito ? 170 : 290}
+              fontWeight={400}
+              fontFamily="Anton"
+            />
           </div>
-        <div className="relative mx-auto w-full max-w-[34rem] pb-3 pr-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div aria-hidden="true" className="absolute inset-0 left-3 top-3 border border-ouro-claro" />
-          <img src="/img/julia.webp" alt="Julia Marquezine, de jaleco branco, diante do letreiro dourado da clínica" width={768} height={768} fetchPriority="high" className="abre relative w-full" />
+        </h1>
+        <p className="entra px-5 pt-2 text-right text-xs font-semibold uppercase tracking-[0.55em] sm:text-sm lg:px-[4%]" style={{ animationDelay: ".15s" }}>
+          [ Estética ]
+        </p>
+
+        {/* A foto passa na frente do nome */}
+        <div className="pointer-events-none relative z-10 mx-auto mt-1 w-full max-w-[34rem] sm:-mt-6 lg:absolute lg:bottom-0 lg:left-[48%] lg:mt-0 lg:h-[79%] lg:w-auto lg:max-w-none lg:-translate-x-1/2">
+          <img
+            src="/img/julia-recorte.webp"
+            alt="Julia Marquezine de jaleco branco"
+            width={866}
+            height={744}
+            fetchPriority="high"
+            className="entra recorte h-auto w-full lg:h-full lg:w-auto lg:max-w-none"
+            style={{ animationDelay: ".2s" }}
+          />
         </div>
+
+        <div className="relative grid gap-8 px-5 pb-10 pt-12 sm:px-8 md:grid-cols-2 lg:static lg:block lg:p-0">
+          <div className="entra relative lg:absolute lg:left-[7%] lg:top-[53%] lg:w-[30%]" style={{ animationDelay: ".4s" }}>
+            <Petalas className="gira absolute -top-8 right-4 size-16 text-[#b8912f] lg:-top-20 lg:right-[16%] lg:size-20" />
+            <ul className="bg-[#eeedec] px-5 py-6 font-cartaz text-2xl uppercase leading-[1.55] xl:text-3xl">
+              {["Limpeza de pele", "Peeling químico", "Botox", "PEIM"].map((t) => (
+                <li key={t}>[ {t} ]</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="entra lg:absolute lg:z-20 lg:right-[3.5%] lg:top-[47%] lg:w-[24%]" style={{ animationDelay: ".55s" }}>
+            <p className="max-w-md font-mono text-sm leading-7 xl:text-base xl:leading-7">
+              Aqui, cada cuidado começa com uma conversa. Conte o que incomoda e o que você espera, e conheça os procedimentos para{" "}
+              <mark className="whitespace-nowrap bg-black px-1 text-white">o rosto e a pele</mark>.
+            </p>
+            <Fora href={D.whatsapp()} className={`${botao} mt-6 bg-black font-mono text-sm text-white hover:bg-vinho`}>Agendar pelo WhatsApp</Fora>
+          </div>
+
+          <a href="#resultados" className="group py-1 uppercase lg:absolute lg:bottom-7 lg:left-[3.5%]">
+            <span className="flex items-center gap-2 text-sm">
+              Antes e depois <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+            </span>
+            <span className="mt-1 block font-semibold">Ver registros</span>
+          </a>
+          <a href="#avaliacoes" className="uppercase leading-7 md:pr-20 md:text-right lg:z-20 lg:pr-0 lg:absolute lg:bottom-7 lg:right-20 xl:right-28">
+            <span className="block">{D.NOTA.valor} no Google</span>
+            <span className="block">{D.NOTA.total} avaliações</span>
+            <span className="block">Bussocaba, Osasco</span>
+          </a>
+        </div>
+        <Estrela className="gira absolute -bottom-16 left-[17%] hidden size-32 text-[#b8912f] lg:block" />
       </div>
     </section>
   );

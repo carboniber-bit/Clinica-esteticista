@@ -10,6 +10,8 @@
   --color-vinho: #4a1f28;
   --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
   --font-sans: "Jost Variable", system-ui, sans-serif;
+  --font-cartaz: "Anton", Impact, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 html { scroll-behavior: smooth; }
@@ -27,11 +29,17 @@ section[id] { scroll-margin-top: 5rem; }
 }
 
 @keyframes reflexo { 0%, 35% { background-position: 100% 0; } 85%, 100% { background-position: 0% 0; } }
+/* Contorno branco de recorte de revista em volta da foto */
+.recorte {
+  filter: grayscale(1) contrast(1.06) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 14px 24px rgb(0 0 0 / 0.14));
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+.gira { animation: girar 18s linear infinite; }
 @keyframes subir { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
-@keyframes abrir { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes correr { to { transform: translateX(-50%); } }
 .entra { animation: subir 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.abre { animation: abrir 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both; }
 .correr { animation: correr 32s linear infinite; }
 
 /* Comparador antes e depois: o controle nativo cobre a foto toda (toque, mouse e teclado) */
@@ -42,5 +50,5 @@ section[id] { scroll-margin-top: 5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .entra, .abre, .correr, .letreiro { animation: none; }
+  .entra, .correr, .letreiro, .gira { animation: none; }
 }
