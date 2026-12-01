@@ -25,8 +25,10 @@ const titulo = "font-display text-4xl font-medium leading-[1.1] sm:text-6xl";
 const botao = "inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 font-medium transition-colors";
 const botaoEscuro = `${botao} bg-tinta text-white hover:bg-ouro`;
 
-const Reveal = ({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) => (
-  <AnimatedContent distance={60} duration={0.9} ease="power3.out" threshold={0.1} delay={delay} className={className}>
+type RevealProps = { children: ReactNode; delay?: number; className?: string; mount?: boolean; distance?: number; threshold?: number };
+
+const Reveal = ({ children, delay = 0, className, mount = false, distance = 50, threshold = 0.1 }: RevealProps) => (
+  <AnimatedContent distance={distance} duration={0.9} ease="power3.out" blur={8} stagger={0.12} threshold={threshold} delay={delay} trigger={mount ? "mount" : "scroll"} className={className}>
     {children}
   </AnimatedContent>
 );
@@ -130,8 +132,9 @@ function Hero() {
   return (
     <section id="inicio" className="brilho relative isolate overflow-hidden pt-20">
       <div className="relative mx-auto max-w-[1440px] lg:h-[max(41rem,min(calc(100svh-5rem),58vw,52rem))]">
-        <h1 className="entra relative px-2 pt-2 lg:px-[3%]">
+        <h1 className="relative px-2 pt-2 lg:px-[3%]">
           <span className="sr-only">Julia Marquezine Estética, em Bussocaba, Osasco</span>
+          <Reveal mount>
           <div aria-hidden="true">
             <LiquidText
               key={estreito ? "m" : "d"}
@@ -146,10 +149,11 @@ function Hero() {
               fontFamily="Anton"
             />
           </div>
+          </Reveal>
         </h1>
-        <p className="entra px-5 pt-2 text-right text-xs font-semibold uppercase tracking-[0.55em] sm:text-sm lg:px-[4%]" style={{ animationDelay: ".15s" }}>
-          [ Estética ]
-        </p>
+        <Reveal mount delay={0.15}>
+          <p className="px-5 pt-2 text-right text-xs font-semibold uppercase tracking-[0.55em] sm:text-sm lg:px-[4%]">[ Estética ]</p>
+        </Reveal>
 
         {/* A foto passa na frente do nome */}
         <div className="pointer-events-none relative z-10 mx-auto mt-1 w-full max-w-[34rem] sm:-mt-6 lg:absolute lg:bottom-0 lg:left-[48%] lg:mt-0 lg:h-[79%] lg:w-auto lg:max-w-none lg:-translate-x-1/2">
@@ -168,30 +172,38 @@ function Hero() {
           <div className="entra relative lg:absolute lg:left-[7%] lg:top-[53%] lg:w-[30%]" style={{ animationDelay: ".4s" }}>
             <Petalas className="gira absolute -top-8 right-4 size-16 text-[#b8912f] lg:-top-20 lg:right-[16%] lg:size-20" />
             <ul className="vidro px-5 py-6 font-cartaz text-2xl uppercase leading-[1.55] xl:text-3xl">
-              {["Limpeza de pele", "Peeling químico", "Botox", "PEIM"].map((t) => (
-                <li key={t}>[ {t} ]</li>
+              {["Limpeza de pele", "Peeling químico", "Botox", "PEIM"].map((t, i) => (
+                <li key={t}>
+                  <Reveal mount delay={0.4 + i * 0.12} distance={24}>[ {t} ]</Reveal>
+                </li>
               ))}
             </ul>
           </div>
 
-          <div className="entra lg:absolute lg:z-20 lg:right-[3.5%] lg:top-[47%] lg:w-[24%]" style={{ animationDelay: ".55s" }}>
+          <div className="lg:absolute lg:z-20 lg:right-[3.5%] lg:top-[47%] lg:w-[24%]">
+            <Reveal mount delay={0.5}>
             <p className="max-w-md font-mono text-sm leading-7 xl:text-base xl:leading-7">
               Aqui, cada cuidado começa com uma conversa. Conte o que incomoda e o que você espera, e conheça os procedimentos para{" "}
               <mark className="whitespace-nowrap bg-black px-1 text-ouro-claro">o rosto e a pele</mark>.
             </p>
             <Fora href={D.whatsapp()} className={`${botao} mt-6 bg-black font-mono text-sm text-white hover:bg-ouro`}>Agendar pelo WhatsApp</Fora>
+            </Reveal>
           </div>
 
           <a href="#resultados" className="group py-1 uppercase lg:absolute lg:bottom-7 lg:left-[3.5%]">
-            <span className="flex items-center gap-2 text-sm">
-              Antes e depois <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
-            </span>
-            <span className="mt-1 block font-semibold">Ver registros</span>
+            <Reveal mount delay={0.8} distance={24}>
+              <span className="flex items-center gap-2 text-sm">
+                Antes e depois <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+              </span>
+              <span className="mt-1 block font-semibold">Ver registros</span>
+            </Reveal>
           </a>
           <a href="#avaliacoes" className="uppercase leading-7 md:pr-20 md:text-right lg:z-20 lg:pr-0 lg:absolute lg:bottom-7 lg:right-20 xl:right-28">
-            <span className="block">{D.NOTA.valor} no Google</span>
-            <span className="block">{D.NOTA.total} avaliações</span>
-            <span className="block">Bussocaba, Osasco</span>
+            <Reveal mount delay={0.9} distance={24}>
+              <span className="block">{D.NOTA.valor} no Google</span>
+              <span className="block">{D.NOTA.total} avaliações</span>
+              <span className="block">Bussocaba, Osasco</span>
+            </Reveal>
           </a>
         </div>
         <Estrela className="gira absolute -bottom-16 left-[17%] hidden size-32 text-[#b8912f] lg:block" />
@@ -241,12 +253,14 @@ function Servicos() {
           <p className="mt-5 max-w-xl text-lg text-tinta/75">Gire a roda ou toque em uma caixa para conhecer cada procedimento.</p>
         </Reveal>
         <FerrisWheelGallery items={RODA} aria-label="Procedimentos" className="mt-12" />
+        <Reveal>
         <p className="mt-12 max-w-2xl text-lg">
           No espaço você também encontra cuidados com cílios e sobrancelhas.{" "}
           <Fora href={D.whatsapp("Olá! Vim pelo site e quero saber sobre cílios e sobrancelhas.")} className="font-medium text-ouro underline underline-offset-4">
             Perguntar sobre cílios e sobrancelhas
           </Fora>
         </p>
+        </Reveal>
       </div>
     </section>
   );
@@ -264,9 +278,11 @@ function Resultados() {
           <Comparador id="labios1" legenda="Lábios, registro 1" />
           <Comparador id="labios2" legenda="Lábios, registro 2" />
         </div>
+        <Reveal>
         <p className="mt-8 max-w-2xl text-sm text-white/65">
           Fotos recortadas para facilitar a comparação. Ângulo e luz podem variar. Os resultados mudam de pessoa para pessoa e dependem de avaliação profissional.
         </p>
+        </Reveal>
       </div>
     </section>
   );
@@ -289,12 +305,14 @@ function Sobre() {
             ["Avaliação", "A Dra. Julia conhece a sua pele, o seu histórico e o seu objetivo."],
             ["Procedimento e cuidados", "Você tira as dúvidas e recebe as orientações para depois."],
           ].map(([t, d], i) => (
-            <li key={t} className="grid grid-cols-[3rem_1fr] gap-2 border-t border-tinta/20 py-5">
-              <span aria-hidden="true" className="font-display text-4xl leading-none text-ouro">{i + 1}</span>
-              <div>
-                <h3 className="text-xl font-medium">{t}</h3>
-                <p className="text-tinta/70">{d}</p>
-              </div>
+            <li key={t} className="border-t border-tinta/20 py-5">
+              <Reveal delay={i * 0.12} className="grid grid-cols-[3rem_1fr] gap-2">
+                <span aria-hidden="true" className="font-display text-4xl leading-none text-ouro">{i + 1}</span>
+                <div>
+                  <h3 className="text-xl font-medium">{t}</h3>
+                  <p className="text-tinta/70">{d}</p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -441,9 +459,11 @@ export default function App() {
         <Avaliacoes />
         <Contato />
       </main>
-      <footer className={`${container} flex flex-col gap-3 py-10 pb-24 text-sm text-tinta/70 sm:flex-row sm:justify-between sm:pb-24`}>
-        <p>© {new Date().getFullYear()} Julia Marquezine Estética.</p>
-        <p>O conteúdo deste site não substitui uma avaliação profissional.</p>
+      <footer className={`${container} py-10 pb-24 text-sm text-tinta/70`}>
+        <Reveal threshold={0} distance={20} className="flex flex-col gap-3 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} Julia Marquezine Estética.</p>
+          <p>O conteúdo deste site não substitui uma avaliação profissional.</p>
+        </Reveal>
       </footer>
       <a
         href={D.whatsapp()}
