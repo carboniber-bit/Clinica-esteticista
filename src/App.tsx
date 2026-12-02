@@ -324,6 +324,15 @@ function Sobre() {
 const foto = (nome: string, alt: string, pos = "center"): ZoomLayer => ({
   node: <img src={`/img/${nome}.webp`} alt={alt} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: pos }} />,
 });
+/* Ambientes que não são da clínica levam a etiqueta na própria foto */
+const ilustrativa = (nome: string, alt: string, pos = "center"): ZoomLayer => ({
+  node: (
+    <figure className="relative h-full w-full">
+      <img src={`/img/${nome}.webp`} alt={`Imagem ilustrativa: ${alt}`} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: pos }} />
+      <figcaption className="absolute bottom-0 left-0 bg-black/65 px-1 text-[8px] leading-4 text-white sm:text-[10px]">Ilustrativa</figcaption>
+    </figure>
+  ),
+});
 const bloco = (texto: string, cor: string): ZoomLayer => ({
   node: <div className={`grid h-full w-full place-items-center p-2 text-center font-display text-[4.5vw] leading-tight sm:text-[2.4vw] ${cor}`}>{texto}</div>,
 });
@@ -333,8 +342,8 @@ const camadas: ZoomLayer[] = [
   foto("produtos", "Produtos usados no atendimento"),
   foto("consulta", "Atendimento na clínica", "50% 40%"),
   bloco("Bussocaba, Osasco", "bg-black text-ouro-claro"),
-  foto("limpeza", "", "50% 45%"),
-  bloco("Cílios e sobrancelhas", "vidro text-tinta"),
+  ilustrativa("sala-clara", "sala de atendimento clara com maca", "50% 65%"),
+  ilustrativa("sala-escura", "sala com cadeira de atendimento e armários pretos"),
   bloco("Nota 5,0 no Google", "bg-ouro-claro text-tinta"),
 ];
 
@@ -364,12 +373,19 @@ function Espaco() {
       <div className={container}>
         <Reveal>
           <h2 id="titulo-espaco" className={titulo}>Por dentro da clínica</h2>
+          <p className="mt-4 text-sm text-tinta/70">As fotos marcadas como “Ilustrativa” não mostram o espaço da clínica.</p>
         </Reveal>
       </div>
       {reduzir ? (
         <div className={`${container} mt-10 grid gap-4 pb-24 sm:grid-cols-3`}>
           {["julia", "consulta", "produtos"].map((n) => (
             <img key={n} src={`/img/${n}.webp`} alt="" className="aspect-[4/5] w-full object-cover" />
+          ))}
+          {["sala-clara", "sala-escura"].map((n) => (
+            <figure key={n}>
+              <img src={`/img/${n}.webp`} alt="Imagem ilustrativa de sala de atendimento" className="aspect-[4/5] w-full object-cover" />
+              <figcaption className="mt-1 text-sm text-tinta/70">Ilustrativa</figcaption>
+            </figure>
           ))}
         </div>
       ) : (
