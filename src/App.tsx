@@ -15,6 +15,7 @@ const FluxLines = FluxLinesJs as ComponentType<Record<string, unknown>>;
 const nav = [
   { href: "#servicos", label: "Serviços" },
   { href: "#resultados", label: "Resultados" },
+  { href: "#clinica", label: "Clínica" },
   { href: "#sobre", label: "Sobre" },
   { href: "#avaliacoes", label: "Avaliações" },
   { href: "#contato", label: "Contato" },
@@ -366,6 +367,40 @@ function Zoom() {
   );
 }
 
+const SALAS = [
+  { id: "sala-escura", alt: "sala de atendimento com cadeira e armários pretos", pos: "50% 50%" },
+  { id: "sala-clara", alt: "sala de tratamento clara com maca", pos: "50% 60%" },
+];
+
+function Clinica() {
+  const reduzir = useReducedMotion();
+  return (
+    <section id="clinica" aria-labelledby="titulo-clinica" className="scroll-mt-20 bg-black py-20 text-white lg:py-28">
+      <div className={container}>
+        <Reveal>
+          <h2 id="titulo-clinica" className={titulo}>Assim é por dentro</h2>
+          <p className="mt-4 max-w-xl text-white/80">Um espaço pensado para o seu atendimento, em Bussocaba, Osasco.</p>
+        </Reveal>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {SALAS.map((sala, n) => (
+            <motion.figure
+              key={sala.id}
+              className="relative overflow-hidden border border-ouro-claro/50"
+              initial={reduzir ? false : { clipPath: "inset(12% 12% 12% 12%)", opacity: 0, scale: 0.94 }}
+              whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 1.1, delay: n * 0.15, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src={`/img/${sala.id}.webp`} alt={`Imagem ilustrativa: ${sala.alt}`} loading="lazy" className="aspect-[4/5] w-full object-cover md:aspect-[3/4]" style={{ objectPosition: sala.pos }} />
+              <figcaption className="absolute bottom-3 left-3 border border-ouro-claro/60 bg-black/55 px-2 py-0.5 text-xs backdrop-blur-md">Imagem ilustrativa</figcaption>
+            </motion.figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Espaco() {
   const reduzir = useReducedMotion();
   return (
@@ -374,21 +409,12 @@ function Espaco() {
         <Reveal>
           <h2 id="titulo-espaco" className={titulo}>Por dentro da clínica</h2>
           <p className="mt-4 text-sm text-tinta/70">As fotos marcadas como “Ilustrativa” não mostram o espaço da clínica.</p>
-          <a href="/clinica.html" className="mt-4 inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-4">
-            Ver a página da clínica <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
         </Reveal>
       </div>
       {reduzir ? (
         <div className={`${container} mt-10 grid gap-4 pb-24 sm:grid-cols-3`}>
           {["julia", "consulta", "produtos"].map((n) => (
             <img key={n} src={`/img/${n}.webp`} alt="" className="aspect-[4/5] w-full object-cover" />
-          ))}
-          {["sala-clara", "sala-escura"].map((n) => (
-            <figure key={n}>
-              <img src={`/img/${n}.webp`} alt="Imagem ilustrativa de sala de atendimento" className="aspect-[4/5] w-full object-cover" />
-              <figcaption className="mt-1 text-sm text-tinta/70">Ilustrativa</figcaption>
-            </figure>
           ))}
         </div>
       ) : (
@@ -472,6 +498,7 @@ export default function App() {
         <Hero />
         <Faixa />
         <Espaco />
+        <Clinica />
         <Servicos />
         <Resultados />
         <Sobre />
