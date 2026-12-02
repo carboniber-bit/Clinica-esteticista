@@ -374,6 +374,9 @@ function Espaco() {
         <Reveal>
           <h2 id="titulo-espaco" className={titulo}>Por dentro da clínica</h2>
           <p className="mt-4 text-sm text-tinta/70">As fotos marcadas como “Ilustrativa” não mostram o espaço da clínica.</p>
+          <a href="/clinica.html" className="mt-4 inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-4">
+            Ver a página da clínica <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
         </Reveal>
       </div>
       {reduzir ? (
