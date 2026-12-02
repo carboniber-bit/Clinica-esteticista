@@ -381,18 +381,18 @@ function Clinica() {
           <h2 id="titulo-clinica" className={titulo}>Assim é por dentro</h2>
           <p className="mt-4 max-w-xl text-white/80">Um espaço pensado para o seu atendimento, em Bussocaba, Osasco.</p>
         </Reveal>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 md:[&:hover>figure:not(:hover)_img]:brightness-50 md:[&:hover>figure:not(:hover)_img]:grayscale">
           {SALAS.map((sala, n) => (
             <motion.figure
               key={sala.id}
-              className="relative overflow-hidden border border-ouro-claro/50"
+              className="group relative overflow-hidden border border-ouro-claro/50 transition-shadow duration-500 hover:border-ouro-claro hover:shadow-[0_0_40px_-8px_rgba(216,184,101,0.6)]"
               initial={reduzir ? false : { clipPath: "inset(12% 12% 12% 12%)", opacity: 0, scale: 0.94 }}
               whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 1.1, delay: n * 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
-              <img src={`/img/${sala.id}.webp`} alt={`Imagem ilustrativa: ${sala.alt}`} loading="lazy" className="aspect-[4/5] w-full object-cover md:aspect-[3/4]" style={{ objectPosition: sala.pos }} />
-              <figcaption className="absolute bottom-3 left-3 border border-ouro-claro/60 bg-black/55 px-2 py-0.5 text-xs backdrop-blur-md">Imagem ilustrativa</figcaption>
+              <img src={`/img/${sala.id}.webp`} alt={`Imagem ilustrativa: ${sala.alt}`} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 ease-out motion-reduce:transition-none md:aspect-[3/4] md:group-hover:scale-110" style={{ objectPosition: sala.pos }} />
+              <figcaption className="absolute bottom-3 left-3 border border-ouro-claro/60 bg-black/55 px-2 py-0.5 text-xs backdrop-blur-md transition-colors group-hover:bg-ouro-claro group-hover:text-tinta">Imagem ilustrativa</figcaption>
             </motion.figure>
           ))}
         </div>
