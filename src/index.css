@@ -74,9 +74,11 @@ section[id] { scroll-margin-top: 5rem; }
 .correr { animation: correr 32s linear infinite; }
 
 /* Comparador antes e depois: o controle nativo cobre a foto toda (toque, mouse e teclado) */
-.comparador input { appearance: none; background: transparent; touch-action: pan-y; }
-.comparador input::-webkit-slider-thumb { appearance: none; width: 48px; height: 100vh; }
-.comparador input::-moz-range-thumb { width: 48px; height: 100%; border: 0; opacity: 0; }
+.comparador input { -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y; margin: 0; }
+.comparador input::-webkit-slider-runnable-track { -webkit-appearance: none; background: transparent; border: 0; height: 100%; }
+.comparador input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 32px; height: 100vh; background: transparent; border: 0; border-radius: 0; box-shadow: none; opacity: 0; }
+.comparador input::-moz-range-track { background: transparent; border: 0; }
+.comparador input::-moz-range-thumb { width: 32px; height: 100%; background: transparent; border: 0; border-radius: 0; box-shadow: none; opacity: 0; }
 .comparador:has(input:focus-visible) { outline: 3px solid #b48a35; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
